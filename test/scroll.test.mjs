@@ -5,12 +5,15 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
-import { NOW } from "../scripts/screenshots/mock.mjs";
+import { NOW, PICTURES, picture } from "../scripts/screenshots/mock.mjs";
 import { source } from "./source.mjs";
 
 const mock = `{\n${readFileSync(new URL("../scripts/screenshots/mock.mjs", import.meta.url), "utf8").replace(/^export /gm, "")}\nwindow.mockHass = mockHass; window.mockData = mockData;\n}`;
 const HA_CARD = `customElements.define("ha-card", class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: "open" });
   Promise.resolve().then(() => { this.shadowRoot.innerHTML = "<style>:host{display:block}</style><slot></slot>"; }); } });`;
+
+// The posters of the mock are answered: one that does not load is replaced in the card, at a moment that depends on the network.
+const servePictures = (page) => page.route(/^https:/, (route) => route.fulfill({ contentType: "image/svg+xml", body: picture(route.request().url().slice(PICTURES.length)) }));
 
 let browser;
 let skip = false;
@@ -30,6 +33,7 @@ for (const type of ["cinema-showtimes-card", "cinema-showtimes-mini-card"])
   test(`${type}: redrawn in place, the page where it was`, async (t) => {
     if (skip) return t.skip(skip);
     const page = await browser.newPage({ viewport: { width: 480, height: 500 } });
+    await servePictures(page);
     await page.clock.setFixedTime(new Date(NOW));
     await page.setContent("<!doctype html><body style='margin:0;font-family:Arial'><div style='height:900px'></div><div id='root'></div></body>");
     for (const content of [HA_CARD, mock, source]) await page.addScriptTag({ content });
@@ -83,6 +87,7 @@ for (const type of ["cinema-showtimes-card", "cinema-showtimes-mini-card"])
 test("a sheet open stays open, where it was scrolled, when the card is drawn again; Escape closes it", async (t) => {
   if (skip) return t.skip(skip);
   const page = await browser.newPage({ viewport: { width: 390, height: 500 } });
+  await servePictures(page);
   await page.clock.setFixedTime(new Date(NOW));
   await page.setContent("<!doctype html><body style='margin:0;font-family:Arial'><div id='root'></div></body>");
   for (const content of [HA_CARD, mock, source]) await page.addScriptTag({ content });
@@ -119,5 +124,28 @@ test("a sheet open stays open, where it was scrolled, when the card is drawn aga
     document.getElementById("root").append(el);
   });
   assert.equal(await seen(), null);
+  await page.close();
+});
+
+test("a poster that does not load is replaced, the card keeps its height", async (t) => {
+  if (skip) return t.skip(skip);
+  const page = await browser.newPage({ viewport: { width: 480, height: 900 } });
+  await page.route(/^https:/, (route) => route.abort());
+  await page.clock.setFixedTime(new Date(NOW));
+  await page.setContent("<!doctype html><body style='margin:0;font-family:Arial'><div id='root'></div></body>");
+  for (const content of [HA_CARD, mock, source]) await page.addScriptTag({ content });
+  const before = await page.evaluate(() => {
+    const el = document.createElement("cinema-showtimes-mini-card");
+    el.setConfig({ type: "custom:cinema-showtimes-mini-card" });
+    el.hass = window.mockHass();
+    document.getElementById("root").append(el);
+    return new Promise((ok) => setTimeout(() => ok(el.offsetHeight), 0));
+  });
+  await page.locator(".stamp.blank").nth(2).waitFor();
+  const after = await page.evaluate(() => {
+    const el = document.querySelector("cinema-showtimes-mini-card");
+    return [el.offsetHeight, el.shadowRoot.querySelectorAll("img").length];
+  });
+  assert.deepEqual(after, [before, 0]);
   await page.close();
 });
