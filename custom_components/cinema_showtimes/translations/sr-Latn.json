@@ -1,0 +1,132 @@
+{
+  "title": "Cinema Showtimes",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Traži bioskope",
+        "menu_options": {
+          "nearby": "U blizini doma",
+          "city": "Mesto ili poštanski broj",
+          "name": "Naziv bioskopa"
+        }
+      },
+      "nearby": {
+        "title": "U blizini doma",
+        "data": {
+          "radius": "Poluprečnik (km)"
+        }
+      },
+      "city": {
+        "title": "Mesto ili poštanski broj",
+        "data": {
+          "query": "Mesto ili poštanski broj"
+        }
+      },
+      "name": {
+        "title": "Naziv bioskopa",
+        "data": {
+          "query": "Naziv bioskopa"
+        }
+      },
+      "pick": {
+        "title": "Dodaj bioskope",
+        "data": {
+          "theaters": "Bioskopi"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Usluga ne odgovara. Pokušajte kasnije.",
+      "large": "Previše mesta: izaberite manji poluprečnik ili tražite po mestu.",
+      "empty": "Nije pronađen novi bioskop.",
+      "required": "Izaberite bar jedan bioskop."
+    },
+    "abort": {
+      "single_instance_allowed": "Cinema Showtimes je već podešen: dodajte bioskope u njegovim opcijama."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Dodaj bioskope",
+          "manage": "Moji bioskopi",
+          "settings": "Podešavanja"
+        }
+      },
+      "add": {
+        "title": "Traži bioskope",
+        "menu_options": {
+          "nearby": "U blizini doma",
+          "city": "Mesto ili poštanski broj",
+          "name": "Naziv bioskopa"
+        }
+      },
+      "nearby": {
+        "title": "U blizini doma",
+        "data": {
+          "radius": "Poluprečnik (km)"
+        }
+      },
+      "city": {
+        "title": "Mesto ili poštanski broj",
+        "data": {
+          "query": "Mesto ili poštanski broj"
+        }
+      },
+      "name": {
+        "title": "Naziv bioskopa",
+        "data": {
+          "query": "Naziv bioskopa"
+        }
+      },
+      "pick": {
+        "title": "Dodaj bioskope",
+        "data": {
+          "theaters": "Bioskopi"
+        }
+      },
+      "manage": {
+        "title": "Moji bioskopi",
+        "data": {
+          "theaters": "Bioskopi koji ostaju"
+        }
+      },
+      "settings": {
+        "title": "Podešavanja",
+        "data": {
+          "interval": "Čitanje na svakih (minuta)",
+          "bobine": "Druge ocene, slike i najave"
+        },
+        "data_description": {
+          "bobine": "Sa sajta La Bobine, kome se šalje centar mesta bioskopa, nikada vaš dom."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Usluga ne odgovara. Pokušajte kasnije.",
+      "large": "Previše mesta: izaberite manji poluprečnik ili tražite po mestu.",
+      "empty": "Nije pronađen novi bioskop.",
+      "required": "Izaberite bar jedan bioskop."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "movies": {
+        "name": "Filmovi danas"
+      },
+      "remaining": {
+        "name": "Preostale projekcije danas"
+      },
+      "next_movie": {
+        "name": "Sledeći film"
+      },
+      "next_time": {
+        "name": "Sledeća projekcija"
+      },
+      "updated": {
+        "name": "Poslednje ažuriranje"
+      }
+    }
+  }
+}

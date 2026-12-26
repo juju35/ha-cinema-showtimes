@@ -1,0 +1,132 @@
+{
+  "title": "Cinema Showtimes",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hledat kina",
+        "menu_options": {
+          "nearby": "V okolí domova",
+          "city": "Město nebo PSČ",
+          "name": "Název kina"
+        }
+      },
+      "nearby": {
+        "title": "V okolí domova",
+        "data": {
+          "radius": "Okruh (km)"
+        }
+      },
+      "city": {
+        "title": "Město nebo PSČ",
+        "data": {
+          "query": "Město nebo PSČ"
+        }
+      },
+      "name": {
+        "title": "Název kina",
+        "data": {
+          "query": "Název kina"
+        }
+      },
+      "pick": {
+        "title": "Přidat kina",
+        "data": {
+          "theaters": "Kina"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Služba neodpovídá. Zkuste to později.",
+      "large": "Příliš mnoho obcí: zvolte menší okruh nebo hledejte podle města.",
+      "empty": "Nenalezeno žádné nové kino.",
+      "required": "Vyberte alespoň jedno kino."
+    },
+    "abort": {
+      "single_instance_allowed": "Cinema Showtimes je už nastaveno: kina přidejte v jeho možnostech."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Přidat kina",
+          "manage": "Moje kina",
+          "settings": "Nastavení"
+        }
+      },
+      "add": {
+        "title": "Hledat kina",
+        "menu_options": {
+          "nearby": "V okolí domova",
+          "city": "Město nebo PSČ",
+          "name": "Název kina"
+        }
+      },
+      "nearby": {
+        "title": "V okolí domova",
+        "data": {
+          "radius": "Okruh (km)"
+        }
+      },
+      "city": {
+        "title": "Město nebo PSČ",
+        "data": {
+          "query": "Město nebo PSČ"
+        }
+      },
+      "name": {
+        "title": "Název kina",
+        "data": {
+          "query": "Název kina"
+        }
+      },
+      "pick": {
+        "title": "Přidat kina",
+        "data": {
+          "theaters": "Kina"
+        }
+      },
+      "manage": {
+        "title": "Moje kina",
+        "data": {
+          "theaters": "Kina, která zůstanou"
+        }
+      },
+      "settings": {
+        "title": "Nastavení",
+        "data": {
+          "interval": "Číst každých (minut)",
+          "bobine": "Další hodnocení, obrázky a trailery"
+        },
+        "data_description": {
+          "bobine": "Z La Bobine, které se posílá střed města kina, nikdy váš domov."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Služba neodpovídá. Zkuste to později.",
+      "large": "Příliš mnoho obcí: zvolte menší okruh nebo hledejte podle města.",
+      "empty": "Nenalezeno žádné nové kino.",
+      "required": "Vyberte alespoň jedno kino."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "movies": {
+        "name": "Filmy dnes"
+      },
+      "remaining": {
+        "name": "Zbývající představení dnes"
+      },
+      "next_movie": {
+        "name": "Další film"
+      },
+      "next_time": {
+        "name": "Další představení"
+      },
+      "updated": {
+        "name": "Poslední aktualizace"
+      }
+    }
+  }
+}

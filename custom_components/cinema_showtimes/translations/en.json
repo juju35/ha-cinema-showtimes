@@ -5,27 +5,27 @@
       "user": {
         "title": "Find cinemas",
         "menu_options": {
-          "nearby": "Near home",
-          "city": "City or postcode",
-          "name": "Cinema name"
+          "nearby": "Around home",
+          "city": "Town or postcode",
+          "name": "Name of the cinema"
         }
       },
       "nearby": {
-        "title": "Near home",
+        "title": "Around home",
         "data": {
           "radius": "Radius (km)"
         }
       },
       "city": {
-        "title": "City or postcode",
+        "title": "Town or postcode",
         "data": {
-          "query": "City or postcode"
+          "query": "Town or postcode"
         }
       },
       "name": {
-        "title": "Cinema name",
+        "title": "Name of the cinema",
         "data": {
-          "query": "Cinema name"
+          "query": "Name of the cinema"
         }
       },
       "pick": {
@@ -36,13 +36,13 @@
       }
     },
     "error": {
-      "cannot_connect": "Service unavailable. Try again.",
-      "large": "Reduce the radius or search by city.",
-      "empty": "No new cinemas found.",
-      "required": "Keep at least one cinema."
+      "cannot_connect": "The service does not answer. Try again later.",
+      "large": "Too many towns: choose a smaller radius, or search by town.",
+      "empty": "No new cinema found.",
+      "required": "Choose at least one cinema."
     },
     "abort": {
-      "single_instance_allowed": "Use the existing integration options."
+      "single_instance_allowed": "Cinema Showtimes is already set up: add cinemas from its options."
     }
   },
   "options": {
@@ -50,34 +50,34 @@
       "init": {
         "menu_options": {
           "add": "Add cinemas",
-          "manage": "Manage cinemas",
+          "manage": "My cinemas",
           "settings": "Settings"
         }
       },
       "add": {
         "title": "Find cinemas",
         "menu_options": {
-          "nearby": "Near home",
-          "city": "City or postcode",
-          "name": "Cinema name"
+          "nearby": "Around home",
+          "city": "Town or postcode",
+          "name": "Name of the cinema"
         }
       },
       "nearby": {
-        "title": "Near home",
+        "title": "Around home",
         "data": {
           "radius": "Radius (km)"
         }
       },
       "city": {
-        "title": "City or postcode",
+        "title": "Town or postcode",
         "data": {
-          "query": "City or postcode"
+          "query": "Town or postcode"
         }
       },
       "name": {
-        "title": "Cinema name",
+        "title": "Name of the cinema",
         "data": {
-          "query": "Cinema name"
+          "query": "Name of the cinema"
         }
       },
       "pick": {
@@ -87,24 +87,27 @@
         }
       },
       "manage": {
-        "title": "Manage cinemas",
+        "title": "My cinemas",
         "data": {
-          "theaters": "Keep selected cinemas"
+          "theaters": "Cinemas to keep"
         }
       },
       "settings": {
         "title": "Settings",
         "data": {
-          "interval": "Refresh interval (minutes)",
-          "bobine": "Enrich movie details with Bobine using the cinema town centre"
+          "interval": "Read every (minutes)",
+          "bobine": "Other ratings, pictures and trailers"
+        },
+        "data_description": {
+          "bobine": "Read from La Bobine, asked with the centre of the town of the cinema, never your home."
         }
       }
     },
     "error": {
-      "cannot_connect": "Service unavailable. Try again.",
-      "large": "Reduce the radius or search by city.",
-      "empty": "No new cinemas found.",
-      "required": "Keep at least one cinema."
+      "cannot_connect": "The service does not answer. Try again later.",
+      "large": "Too many towns: choose a smaller radius, or search by town.",
+      "empty": "No new cinema found.",
+      "required": "Choose at least one cinema."
     }
   },
   "entity": {

@@ -1,0 +1,132 @@
+{
+  "title": "Cinema Showtimes",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sök biografer",
+        "menu_options": {
+          "nearby": "Runt hemmet",
+          "city": "Ort eller postnummer",
+          "name": "Biografens namn"
+        }
+      },
+      "nearby": {
+        "title": "Runt hemmet",
+        "data": {
+          "radius": "Radie (km)"
+        }
+      },
+      "city": {
+        "title": "Ort eller postnummer",
+        "data": {
+          "query": "Ort eller postnummer"
+        }
+      },
+      "name": {
+        "title": "Biografens namn",
+        "data": {
+          "query": "Biografens namn"
+        }
+      },
+      "pick": {
+        "title": "Lägg till biografer",
+        "data": {
+          "theaters": "Biografer"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Tjänsten svarar inte. Försök igen senare.",
+      "large": "För många orter: välj en mindre radie eller sök på ort.",
+      "empty": "Ingen ny biograf hittades.",
+      "required": "Välj minst en biograf."
+    },
+    "abort": {
+      "single_instance_allowed": "Cinema Showtimes är redan konfigurerat: lägg till biografer i alternativen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Lägg till biografer",
+          "manage": "Mina biografer",
+          "settings": "Inställningar"
+        }
+      },
+      "add": {
+        "title": "Sök biografer",
+        "menu_options": {
+          "nearby": "Runt hemmet",
+          "city": "Ort eller postnummer",
+          "name": "Biografens namn"
+        }
+      },
+      "nearby": {
+        "title": "Runt hemmet",
+        "data": {
+          "radius": "Radie (km)"
+        }
+      },
+      "city": {
+        "title": "Ort eller postnummer",
+        "data": {
+          "query": "Ort eller postnummer"
+        }
+      },
+      "name": {
+        "title": "Biografens namn",
+        "data": {
+          "query": "Biografens namn"
+        }
+      },
+      "pick": {
+        "title": "Lägg till biografer",
+        "data": {
+          "theaters": "Biografer"
+        }
+      },
+      "manage": {
+        "title": "Mina biografer",
+        "data": {
+          "theaters": "Biografer att behålla"
+        }
+      },
+      "settings": {
+        "title": "Inställningar",
+        "data": {
+          "interval": "Läs var (minuter)",
+          "bobine": "Andra betyg, bilder och trailrar"
+        },
+        "data_description": {
+          "bobine": "Lästa från La Bobine, som frågas med mitten av biografens ort, aldrig ditt hem."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Tjänsten svarar inte. Försök igen senare.",
+      "large": "För många orter: välj en mindre radie eller sök på ort.",
+      "empty": "Ingen ny biograf hittades.",
+      "required": "Välj minst en biograf."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "movies": {
+        "name": "Filmer idag"
+      },
+      "remaining": {
+        "name": "Återstående föreställningar idag"
+      },
+      "next_movie": {
+        "name": "Nästa film"
+      },
+      "next_time": {
+        "name": "Nästa föreställning"
+      },
+      "updated": {
+        "name": "Senaste uppdatering"
+      }
+    }
+  }
+}

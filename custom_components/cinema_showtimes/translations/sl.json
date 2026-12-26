@@ -1,0 +1,132 @@
+{
+  "title": "Cinema Showtimes",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Iskanje kinematografov",
+        "menu_options": {
+          "nearby": "V bližini doma",
+          "city": "Kraj ali poštna številka",
+          "name": "Ime kinematografa"
+        }
+      },
+      "nearby": {
+        "title": "V bližini doma",
+        "data": {
+          "radius": "Polmer (km)"
+        }
+      },
+      "city": {
+        "title": "Kraj ali poštna številka",
+        "data": {
+          "query": "Kraj ali poštna številka"
+        }
+      },
+      "name": {
+        "title": "Ime kinematografa",
+        "data": {
+          "query": "Ime kinematografa"
+        }
+      },
+      "pick": {
+        "title": "Dodaj kinematografe",
+        "data": {
+          "theaters": "Kinematografi"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Storitev se ne odziva. Poskusite pozneje.",
+      "large": "Preveč krajev: izberite manjši polmer ali iščite po kraju.",
+      "empty": "Ni najdenega novega kinematografa.",
+      "required": "Izberite vsaj en kinematograf."
+    },
+    "abort": {
+      "single_instance_allowed": "Cinema Showtimes je že nastavljen: kinematografe dodajte v možnostih."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Dodaj kinematografe",
+          "manage": "Moji kinematografi",
+          "settings": "Nastavitve"
+        }
+      },
+      "add": {
+        "title": "Iskanje kinematografov",
+        "menu_options": {
+          "nearby": "V bližini doma",
+          "city": "Kraj ali poštna številka",
+          "name": "Ime kinematografa"
+        }
+      },
+      "nearby": {
+        "title": "V bližini doma",
+        "data": {
+          "radius": "Polmer (km)"
+        }
+      },
+      "city": {
+        "title": "Kraj ali poštna številka",
+        "data": {
+          "query": "Kraj ali poštna številka"
+        }
+      },
+      "name": {
+        "title": "Ime kinematografa",
+        "data": {
+          "query": "Ime kinematografa"
+        }
+      },
+      "pick": {
+        "title": "Dodaj kinematografe",
+        "data": {
+          "theaters": "Kinematografi"
+        }
+      },
+      "manage": {
+        "title": "Moji kinematografi",
+        "data": {
+          "theaters": "Kinematografi, ki ostanejo"
+        }
+      },
+      "settings": {
+        "title": "Nastavitve",
+        "data": {
+          "interval": "Branje vsakih (minut)",
+          "bobine": "Druge ocene, slike in napovedniki"
+        },
+        "data_description": {
+          "bobine": "S strani La Bobine, ki dobi središče kraja kinematografa, nikoli vašega doma."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Storitev se ne odziva. Poskusite pozneje.",
+      "large": "Preveč krajev: izberite manjši polmer ali iščite po kraju.",
+      "empty": "Ni najdenega novega kinematografa.",
+      "required": "Izberite vsaj en kinematograf."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "movies": {
+        "name": "Filmi danes"
+      },
+      "remaining": {
+        "name": "Preostale predstave danes"
+      },
+      "next_movie": {
+        "name": "Naslednji film"
+      },
+      "next_time": {
+        "name": "Naslednja predstava"
+      },
+      "updated": {
+        "name": "Zadnja posodobitev"
+      }
+    }
+  }
+}

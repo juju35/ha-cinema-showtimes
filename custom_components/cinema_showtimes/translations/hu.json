@@ -1,0 +1,132 @@
+{
+  "title": "Cinema Showtimes",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mozik keresése",
+        "menu_options": {
+          "nearby": "Az otthon közelében",
+          "city": "Település vagy irányítószám",
+          "name": "A mozi neve"
+        }
+      },
+      "nearby": {
+        "title": "Az otthon közelében",
+        "data": {
+          "radius": "Sugár (km)"
+        }
+      },
+      "city": {
+        "title": "Település vagy irányítószám",
+        "data": {
+          "query": "Település vagy irányítószám"
+        }
+      },
+      "name": {
+        "title": "A mozi neve",
+        "data": {
+          "query": "A mozi neve"
+        }
+      },
+      "pick": {
+        "title": "Mozik hozzáadása",
+        "data": {
+          "theaters": "Mozik"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "A szolgáltatás nem válaszol. Próbáld újra később.",
+      "large": "Túl sok település: válassz kisebb sugarat, vagy keress település szerint.",
+      "empty": "Nem található új mozi.",
+      "required": "Válassz legalább egy mozit."
+    },
+    "abort": {
+      "single_instance_allowed": "A Cinema Showtimes már be van állítva: a beállításaiban adhatsz hozzá mozikat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Mozik hozzáadása",
+          "manage": "Mozijaim",
+          "settings": "Beállítások"
+        }
+      },
+      "add": {
+        "title": "Mozik keresése",
+        "menu_options": {
+          "nearby": "Az otthon közelében",
+          "city": "Település vagy irányítószám",
+          "name": "A mozi neve"
+        }
+      },
+      "nearby": {
+        "title": "Az otthon közelében",
+        "data": {
+          "radius": "Sugár (km)"
+        }
+      },
+      "city": {
+        "title": "Település vagy irányítószám",
+        "data": {
+          "query": "Település vagy irányítószám"
+        }
+      },
+      "name": {
+        "title": "A mozi neve",
+        "data": {
+          "query": "A mozi neve"
+        }
+      },
+      "pick": {
+        "title": "Mozik hozzáadása",
+        "data": {
+          "theaters": "Mozik"
+        }
+      },
+      "manage": {
+        "title": "Mozijaim",
+        "data": {
+          "theaters": "Megtartandó mozik"
+        }
+      },
+      "settings": {
+        "title": "Beállítások",
+        "data": {
+          "interval": "Olvasás ennyi percenként",
+          "bobine": "További értékelések, képek és előzetesek"
+        },
+        "data_description": {
+          "bobine": "A La Bobine oldaláról, amely a mozi településének közepét kapja meg, soha nem az otthonodat."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "A szolgáltatás nem válaszol. Próbáld újra később.",
+      "large": "Túl sok település: válassz kisebb sugarat, vagy keress település szerint.",
+      "empty": "Nem található új mozi.",
+      "required": "Válassz legalább egy mozit."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "movies": {
+        "name": "Mai filmek"
+      },
+      "remaining": {
+        "name": "Mai hátralévő vetítések"
+      },
+      "next_movie": {
+        "name": "Következő film"
+      },
+      "next_time": {
+        "name": "Következő vetítés"
+      },
+      "updated": {
+        "name": "Utolsó frissítés"
+      }
+    }
+  }
+}

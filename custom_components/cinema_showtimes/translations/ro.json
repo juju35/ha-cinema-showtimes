@@ -1,0 +1,132 @@
+{
+  "title": "Cinema Showtimes",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Caută cinematografe",
+        "menu_options": {
+          "nearby": "În jurul casei",
+          "city": "Localitate sau cod poștal",
+          "name": "Numele cinematografului"
+        }
+      },
+      "nearby": {
+        "title": "În jurul casei",
+        "data": {
+          "radius": "Rază (km)"
+        }
+      },
+      "city": {
+        "title": "Localitate sau cod poștal",
+        "data": {
+          "query": "Localitate sau cod poștal"
+        }
+      },
+      "name": {
+        "title": "Numele cinematografului",
+        "data": {
+          "query": "Numele cinematografului"
+        }
+      },
+      "pick": {
+        "title": "Adaugă cinematografe",
+        "data": {
+          "theaters": "Cinematografe"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Serviciul nu răspunde. Încercați mai târziu.",
+      "large": "Prea multe localități: alegeți o rază mai mică sau căutați după localitate.",
+      "empty": "Niciun cinematograf nou găsit.",
+      "required": "Alegeți cel puțin un cinematograf."
+    },
+    "abort": {
+      "single_instance_allowed": "Cinema Showtimes este deja configurat: adăugați cinematografe din opțiuni."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Adaugă cinematografe",
+          "manage": "Cinematografele mele",
+          "settings": "Setări"
+        }
+      },
+      "add": {
+        "title": "Caută cinematografe",
+        "menu_options": {
+          "nearby": "În jurul casei",
+          "city": "Localitate sau cod poștal",
+          "name": "Numele cinematografului"
+        }
+      },
+      "nearby": {
+        "title": "În jurul casei",
+        "data": {
+          "radius": "Rază (km)"
+        }
+      },
+      "city": {
+        "title": "Localitate sau cod poștal",
+        "data": {
+          "query": "Localitate sau cod poștal"
+        }
+      },
+      "name": {
+        "title": "Numele cinematografului",
+        "data": {
+          "query": "Numele cinematografului"
+        }
+      },
+      "pick": {
+        "title": "Adaugă cinematografe",
+        "data": {
+          "theaters": "Cinematografe"
+        }
+      },
+      "manage": {
+        "title": "Cinematografele mele",
+        "data": {
+          "theaters": "Cinematografe de păstrat"
+        }
+      },
+      "settings": {
+        "title": "Setări",
+        "data": {
+          "interval": "Citire la fiecare (minute)",
+          "bobine": "Alte note, imagini și trailere"
+        },
+        "data_description": {
+          "bobine": "Citite de pe La Bobine, întrebată cu centrul localității cinematografului, niciodată cu casa dvs."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Serviciul nu răspunde. Încercați mai târziu.",
+      "large": "Prea multe localități: alegeți o rază mai mică sau căutați după localitate.",
+      "empty": "Niciun cinematograf nou găsit.",
+      "required": "Alegeți cel puțin un cinematograf."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "movies": {
+        "name": "Filme astăzi"
+      },
+      "remaining": {
+        "name": "Proiecții rămase astăzi"
+      },
+      "next_movie": {
+        "name": "Următorul film"
+      },
+      "next_time": {
+        "name": "Următoarea proiecție"
+      },
+      "updated": {
+        "name": "Ultima actualizare"
+      }
+    }
+  }
+}

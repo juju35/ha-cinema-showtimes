@@ -1,0 +1,132 @@
+{
+  "title": "Cinema Showtimes",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cerca cinema",
+        "menu_options": {
+          "nearby": "Vicino a casa",
+          "city": "Città o CAP",
+          "name": "Nome del cinema"
+        }
+      },
+      "nearby": {
+        "title": "Vicino a casa",
+        "data": {
+          "radius": "Raggio (km)"
+        }
+      },
+      "city": {
+        "title": "Città o CAP",
+        "data": {
+          "query": "Città o CAP"
+        }
+      },
+      "name": {
+        "title": "Nome del cinema",
+        "data": {
+          "query": "Nome del cinema"
+        }
+      },
+      "pick": {
+        "title": "Aggiungi cinema",
+        "data": {
+          "theaters": "Cinema"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Il servizio non risponde. Riprova più tardi.",
+      "large": "Troppi comuni: scegli un raggio più piccolo o cerca per città.",
+      "empty": "Nessun nuovo cinema trovato.",
+      "required": "Scegli almeno un cinema."
+    },
+    "abort": {
+      "single_instance_allowed": "Cinema Showtimes è già configurato: aggiungi cinema dalle sue opzioni."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Aggiungi cinema",
+          "manage": "I miei cinema",
+          "settings": "Impostazioni"
+        }
+      },
+      "add": {
+        "title": "Cerca cinema",
+        "menu_options": {
+          "nearby": "Vicino a casa",
+          "city": "Città o CAP",
+          "name": "Nome del cinema"
+        }
+      },
+      "nearby": {
+        "title": "Vicino a casa",
+        "data": {
+          "radius": "Raggio (km)"
+        }
+      },
+      "city": {
+        "title": "Città o CAP",
+        "data": {
+          "query": "Città o CAP"
+        }
+      },
+      "name": {
+        "title": "Nome del cinema",
+        "data": {
+          "query": "Nome del cinema"
+        }
+      },
+      "pick": {
+        "title": "Aggiungi cinema",
+        "data": {
+          "theaters": "Cinema"
+        }
+      },
+      "manage": {
+        "title": "I miei cinema",
+        "data": {
+          "theaters": "Cinema da mantenere"
+        }
+      },
+      "settings": {
+        "title": "Impostazioni",
+        "data": {
+          "interval": "Lettura ogni (minuti)",
+          "bobine": "Altre valutazioni, immagini e trailer"
+        },
+        "data_description": {
+          "bobine": "Letti da La Bobine, interrogata con il centro del comune del cinema, mai con la tua casa."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Il servizio non risponde. Riprova più tardi.",
+      "large": "Troppi comuni: scegli un raggio più piccolo o cerca per città.",
+      "empty": "Nessun nuovo cinema trovato.",
+      "required": "Scegli almeno un cinema."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "movies": {
+        "name": "Film di oggi"
+      },
+      "remaining": {
+        "name": "Spettacoli rimanenti oggi"
+      },
+      "next_movie": {
+        "name": "Prossimo film"
+      },
+      "next_time": {
+        "name": "Prossimo spettacolo"
+      },
+      "updated": {
+        "name": "Ultimo aggiornamento"
+      }
+    }
+  }
+}

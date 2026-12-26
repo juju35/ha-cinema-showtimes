@@ -1,0 +1,132 @@
+{
+  "title": "Cinema Showtimes",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bioscopen zoeken",
+        "menu_options": {
+          "nearby": "Rond thuis",
+          "city": "Plaats of postcode",
+          "name": "Naam van de bioscoop"
+        }
+      },
+      "nearby": {
+        "title": "Rond thuis",
+        "data": {
+          "radius": "Straal (km)"
+        }
+      },
+      "city": {
+        "title": "Plaats of postcode",
+        "data": {
+          "query": "Plaats of postcode"
+        }
+      },
+      "name": {
+        "title": "Naam van de bioscoop",
+        "data": {
+          "query": "Naam van de bioscoop"
+        }
+      },
+      "pick": {
+        "title": "Bioscopen toevoegen",
+        "data": {
+          "theaters": "Bioscopen"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "De dienst antwoordt niet. Probeer het later opnieuw.",
+      "large": "Te veel plaatsen: kies een kleinere straal of zoek op plaats.",
+      "empty": "Geen nieuwe bioscoop gevonden.",
+      "required": "Kies minstens één bioscoop."
+    },
+    "abort": {
+      "single_instance_allowed": "Cinema Showtimes is al ingesteld: voeg bioscopen toe via de opties."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Bioscopen toevoegen",
+          "manage": "Mijn bioscopen",
+          "settings": "Instellingen"
+        }
+      },
+      "add": {
+        "title": "Bioscopen zoeken",
+        "menu_options": {
+          "nearby": "Rond thuis",
+          "city": "Plaats of postcode",
+          "name": "Naam van de bioscoop"
+        }
+      },
+      "nearby": {
+        "title": "Rond thuis",
+        "data": {
+          "radius": "Straal (km)"
+        }
+      },
+      "city": {
+        "title": "Plaats of postcode",
+        "data": {
+          "query": "Plaats of postcode"
+        }
+      },
+      "name": {
+        "title": "Naam van de bioscoop",
+        "data": {
+          "query": "Naam van de bioscoop"
+        }
+      },
+      "pick": {
+        "title": "Bioscopen toevoegen",
+        "data": {
+          "theaters": "Bioscopen"
+        }
+      },
+      "manage": {
+        "title": "Mijn bioscopen",
+        "data": {
+          "theaters": "Te behouden bioscopen"
+        }
+      },
+      "settings": {
+        "title": "Instellingen",
+        "data": {
+          "interval": "Lezen om de (minuten)",
+          "bobine": "Andere beoordelingen, beelden en trailers"
+        },
+        "data_description": {
+          "bobine": "Gelezen van La Bobine, bevraagd met het centrum van de plaats van de bioscoop, nooit met je thuis."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "De dienst antwoordt niet. Probeer het later opnieuw.",
+      "large": "Te veel plaatsen: kies een kleinere straal of zoek op plaats.",
+      "empty": "Geen nieuwe bioscoop gevonden.",
+      "required": "Kies minstens één bioscoop."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "movies": {
+        "name": "Films vandaag"
+      },
+      "remaining": {
+        "name": "Resterende voorstellingen vandaag"
+      },
+      "next_movie": {
+        "name": "Volgende film"
+      },
+      "next_time": {
+        "name": "Volgende voorstelling"
+      },
+      "updated": {
+        "name": "Laatste update"
+      }
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "title": "Cinema Showtimes",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Find biografer",
+        "menu_options": {
+          "nearby": "Omkring hjemmet",
+          "city": "By eller postnummer",
+          "name": "Biografens navn"
+        }
+      },
+      "nearby": {
+        "title": "Omkring hjemmet",
+        "data": {
+          "radius": "Radius (km)"
+        }
+      },
+      "city": {
+        "title": "By eller postnummer",
+        "data": {
+          "query": "By eller postnummer"
+        }
+      },
+      "name": {
+        "title": "Biografens navn",
+        "data": {
+          "query": "Biografens navn"
+        }
+      },
+      "pick": {
+        "title": "Tilføj biografer",
+        "data": {
+          "theaters": "Biografer"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Tjenesten svarer ikke. Prøv igen senere.",
+      "large": "For mange byer: vælg en mindre radius, eller søg efter by.",
+      "empty": "Ingen ny biograf fundet.",
+      "required": "Vælg mindst én biograf."
+    },
+    "abort": {
+      "single_instance_allowed": "Cinema Showtimes er allerede sat op: tilføj biografer i indstillingerne."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Tilføj biografer",
+          "manage": "Mine biografer",
+          "settings": "Indstillinger"
+        }
+      },
+      "add": {
+        "title": "Find biografer",
+        "menu_options": {
+          "nearby": "Omkring hjemmet",
+          "city": "By eller postnummer",
+          "name": "Biografens navn"
+        }
+      },
+      "nearby": {
+        "title": "Omkring hjemmet",
+        "data": {
+          "radius": "Radius (km)"
+        }
+      },
+      "city": {
+        "title": "By eller postnummer",
+        "data": {
+          "query": "By eller postnummer"
+        }
+      },
+      "name": {
+        "title": "Biografens navn",
+        "data": {
+          "query": "Biografens navn"
+        }
+      },
+      "pick": {
+        "title": "Tilføj biografer",
+        "data": {
+          "theaters": "Biografer"
+        }
+      },
+      "manage": {
+        "title": "Mine biografer",
+        "data": {
+          "theaters": "Biografer, der beholdes"
+        }
+      },
+      "settings": {
+        "title": "Indstillinger",
+        "data": {
+          "interval": "Læs hver (minutter)",
+          "bobine": "Andre bedømmelser, billeder og trailere"
+        },
+        "data_description": {
+          "bobine": "Læst fra La Bobine, spurgt med centrum af biografens by, aldrig dit hjem."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Tjenesten svarer ikke. Prøv igen senere.",
+      "large": "For mange byer: vælg en mindre radius, eller søg efter by.",
+      "empty": "Ingen ny biograf fundet.",
+      "required": "Vælg mindst én biograf."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "movies": {
+        "name": "Film i dag"
+      },
+      "remaining": {
+        "name": "Resterende forestillinger i dag"
+      },
+      "next_movie": {
+        "name": "Næste film"
+      },
+      "next_time": {
+        "name": "Næste forestilling"
+      },
+      "updated": {
+        "name": "Seneste opdatering"
+      }
+    }
+  }
+}

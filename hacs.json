@@ -1,1 +1,11 @@
-{ "name": "Cinema Showtimes", "homeassistant": "2026.12.0" }
+{
+  "name": "Cinema Showtimes",
+  "content_in_root": false,
+  "country": [
+    "FR"
+  ],
+  "render_readme": true,
+  "zip_release": true,
+  "filename": "cinema_showtimes.zip",
+  "homeassistant": "2025.8.0"
+}
