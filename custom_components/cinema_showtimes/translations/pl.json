@@ -1,0 +1,132 @@
+{
+  "title": "Cinema Showtimes",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Szukaj kin",
+        "menu_options": {
+          "nearby": "W pobliżu domu",
+          "city": "Miejscowość lub kod pocztowy",
+          "name": "Nazwa kina"
+        }
+      },
+      "nearby": {
+        "title": "W pobliżu domu",
+        "data": {
+          "radius": "Promień (km)"
+        }
+      },
+      "city": {
+        "title": "Miejscowość lub kod pocztowy",
+        "data": {
+          "query": "Miejscowość lub kod pocztowy"
+        }
+      },
+      "name": {
+        "title": "Nazwa kina",
+        "data": {
+          "query": "Nazwa kina"
+        }
+      },
+      "pick": {
+        "title": "Dodaj kina",
+        "data": {
+          "theaters": "Kina"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Usługa nie odpowiada. Spróbuj później.",
+      "large": "Za dużo miejscowości: wybierz mniejszy promień lub szukaj według miejscowości.",
+      "empty": "Nie znaleziono nowego kina.",
+      "required": "Wybierz co najmniej jedno kino."
+    },
+    "abort": {
+      "single_instance_allowed": "Cinema Showtimes jest już skonfigurowane: dodaj kina w opcjach."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Dodaj kina",
+          "manage": "Moje kina",
+          "settings": "Ustawienia"
+        }
+      },
+      "add": {
+        "title": "Szukaj kin",
+        "menu_options": {
+          "nearby": "W pobliżu domu",
+          "city": "Miejscowość lub kod pocztowy",
+          "name": "Nazwa kina"
+        }
+      },
+      "nearby": {
+        "title": "W pobliżu domu",
+        "data": {
+          "radius": "Promień (km)"
+        }
+      },
+      "city": {
+        "title": "Miejscowość lub kod pocztowy",
+        "data": {
+          "query": "Miejscowość lub kod pocztowy"
+        }
+      },
+      "name": {
+        "title": "Nazwa kina",
+        "data": {
+          "query": "Nazwa kina"
+        }
+      },
+      "pick": {
+        "title": "Dodaj kina",
+        "data": {
+          "theaters": "Kina"
+        }
+      },
+      "manage": {
+        "title": "Moje kina",
+        "data": {
+          "theaters": "Kina do zachowania"
+        }
+      },
+      "settings": {
+        "title": "Ustawienia",
+        "data": {
+          "interval": "Odczyt co (minuty)",
+          "bobine": "Inne oceny, zdjęcia i zwiastuny"
+        },
+        "data_description": {
+          "bobine": "Z serwisu La Bobine, pytanego o środek miejscowości kina, nigdy o twój dom."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Usługa nie odpowiada. Spróbuj później.",
+      "large": "Za dużo miejscowości: wybierz mniejszy promień lub szukaj według miejscowości.",
+      "empty": "Nie znaleziono nowego kina.",
+      "required": "Wybierz co najmniej jedno kino."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "movies": {
+        "name": "Filmy dzisiaj"
+      },
+      "remaining": {
+        "name": "Pozostałe seanse dzisiaj"
+      },
+      "next_movie": {
+        "name": "Następny film"
+      },
+      "next_time": {
+        "name": "Następny seans"
+      },
+      "updated": {
+        "name": "Ostatnia aktualizacja"
+      }
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "title": "Cinema Showtimes",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Find cinemas",
+        "menu_options": {
+          "nearby": "Around home",
+          "city": "Town or postcode",
+          "name": "Name of the cinema"
+        }
+      },
+      "nearby": {
+        "title": "Around home",
+        "data": {
+          "radius": "Radius (km)"
+        }
+      },
+      "city": {
+        "title": "Town or postcode",
+        "data": {
+          "query": "Town or postcode"
+        }
+      },
+      "name": {
+        "title": "Name of the cinema",
+        "data": {
+          "query": "Name of the cinema"
+        }
+      },
+      "pick": {
+        "title": "Add cinemas",
+        "data": {
+          "theaters": "Cinemas"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The service does not answer. Try again later.",
+      "large": "Too many towns: choose a smaller radius, or search by town.",
+      "empty": "No new cinema found.",
+      "required": "Choose at least one cinema."
+    },
+    "abort": {
+      "single_instance_allowed": "Cinema Showtimes is already set up: add cinemas from its options."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Add cinemas",
+          "manage": "My cinemas",
+          "settings": "Settings"
+        }
+      },
+      "add": {
+        "title": "Find cinemas",
+        "menu_options": {
+          "nearby": "Around home",
+          "city": "Town or postcode",
+          "name": "Name of the cinema"
+        }
+      },
+      "nearby": {
+        "title": "Around home",
+        "data": {
+          "radius": "Radius (km)"
+        }
+      },
+      "city": {
+        "title": "Town or postcode",
+        "data": {
+          "query": "Town or postcode"
+        }
+      },
+      "name": {
+        "title": "Name of the cinema",
+        "data": {
+          "query": "Name of the cinema"
+        }
+      },
+      "pick": {
+        "title": "Add cinemas",
+        "data": {
+          "theaters": "Cinemas"
+        }
+      },
+      "manage": {
+        "title": "My cinemas",
+        "data": {
+          "theaters": "Cinemas to keep"
+        }
+      },
+      "settings": {
+        "title": "Settings",
+        "data": {
+          "interval": "Read every (minutes)",
+          "bobine": "Other ratings, pictures and trailers"
+        },
+        "data_description": {
+          "bobine": "Read from La Bobine, asked with the centre of the town of the cinema, never your home."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The service does not answer. Try again later.",
+      "large": "Too many towns: choose a smaller radius, or search by town.",
+      "empty": "No new cinema found.",
+      "required": "Choose at least one cinema."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "movies": {
+        "name": "Movies today"
+      },
+      "remaining": {
+        "name": "Remaining shows today"
+      },
+      "next_movie": {
+        "name": "Next movie"
+      },
+      "next_time": {
+        "name": "Next show"
+      },
+      "updated": {
+        "name": "Last update"
+      }
+    }
+  }
+}

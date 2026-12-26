@@ -1,0 +1,132 @@
+{
+  "title": "Cinema Showtimes",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Meklēt kinoteātrus",
+        "menu_options": {
+          "nearby": "Mājas tuvumā",
+          "city": "Pilsēta vai pasta indekss",
+          "name": "Kinoteātra nosaukums"
+        }
+      },
+      "nearby": {
+        "title": "Mājas tuvumā",
+        "data": {
+          "radius": "Rādiuss (km)"
+        }
+      },
+      "city": {
+        "title": "Pilsēta vai pasta indekss",
+        "data": {
+          "query": "Pilsēta vai pasta indekss"
+        }
+      },
+      "name": {
+        "title": "Kinoteātra nosaukums",
+        "data": {
+          "query": "Kinoteātra nosaukums"
+        }
+      },
+      "pick": {
+        "title": "Pievienot kinoteātrus",
+        "data": {
+          "theaters": "Kinoteātri"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Pakalpojums neatbild. Mēģiniet vēlāk.",
+      "large": "Pārāk daudz vietu: izvēlieties mazāku rādiusu vai meklējiet pēc pilsētas.",
+      "empty": "Jauns kinoteātris nav atrasts.",
+      "required": "Izvēlieties vismaz vienu kinoteātri."
+    },
+    "abort": {
+      "single_instance_allowed": "Cinema Showtimes jau ir iestatīts: pievienojiet kinoteātrus tā opcijās."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Pievienot kinoteātrus",
+          "manage": "Mani kinoteātri",
+          "settings": "Iestatījumi"
+        }
+      },
+      "add": {
+        "title": "Meklēt kinoteātrus",
+        "menu_options": {
+          "nearby": "Mājas tuvumā",
+          "city": "Pilsēta vai pasta indekss",
+          "name": "Kinoteātra nosaukums"
+        }
+      },
+      "nearby": {
+        "title": "Mājas tuvumā",
+        "data": {
+          "radius": "Rādiuss (km)"
+        }
+      },
+      "city": {
+        "title": "Pilsēta vai pasta indekss",
+        "data": {
+          "query": "Pilsēta vai pasta indekss"
+        }
+      },
+      "name": {
+        "title": "Kinoteātra nosaukums",
+        "data": {
+          "query": "Kinoteātra nosaukums"
+        }
+      },
+      "pick": {
+        "title": "Pievienot kinoteātrus",
+        "data": {
+          "theaters": "Kinoteātri"
+        }
+      },
+      "manage": {
+        "title": "Mani kinoteātri",
+        "data": {
+          "theaters": "Paturamie kinoteātri"
+        }
+      },
+      "settings": {
+        "title": "Iestatījumi",
+        "data": {
+          "interval": "Lasīt ik pēc (minūtēm)",
+          "bobine": "Citi vērtējumi, attēli un treileri"
+        },
+        "data_description": {
+          "bobine": "No La Bobine, kam tiek nosūtīts kinoteātra pilsētas centrs, nekad jūsu mājas."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Pakalpojums neatbild. Mēģiniet vēlāk.",
+      "large": "Pārāk daudz vietu: izvēlieties mazāku rādiusu vai meklējiet pēc pilsētas.",
+      "empty": "Jauns kinoteātris nav atrasts.",
+      "required": "Izvēlieties vismaz vienu kinoteātri."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "movies": {
+        "name": "Filmas šodien"
+      },
+      "remaining": {
+        "name": "Atlikušie seansi šodien"
+      },
+      "next_movie": {
+        "name": "Nākamā filma"
+      },
+      "next_time": {
+        "name": "Nākamais seanss"
+      },
+      "updated": {
+        "name": "Pēdējā atjaunināšana"
+      }
+    }
+  }
+}

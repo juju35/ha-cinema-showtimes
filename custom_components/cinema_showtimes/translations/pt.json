@@ -1,0 +1,132 @@
+{
+  "title": "Cinema Showtimes",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Procurar cinemas",
+        "menu_options": {
+          "nearby": "Perto de casa",
+          "city": "Localidade ou código postal",
+          "name": "Nome do cinema"
+        }
+      },
+      "nearby": {
+        "title": "Perto de casa",
+        "data": {
+          "radius": "Raio (km)"
+        }
+      },
+      "city": {
+        "title": "Localidade ou código postal",
+        "data": {
+          "query": "Localidade ou código postal"
+        }
+      },
+      "name": {
+        "title": "Nome do cinema",
+        "data": {
+          "query": "Nome do cinema"
+        }
+      },
+      "pick": {
+        "title": "Adicionar cinemas",
+        "data": {
+          "theaters": "Cinemas"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "O serviço não responde. Tente mais tarde.",
+      "large": "Demasiadas localidades: escolha um raio menor ou procure por localidade.",
+      "empty": "Nenhum cinema novo encontrado.",
+      "required": "Escolha pelo menos um cinema."
+    },
+    "abort": {
+      "single_instance_allowed": "O Cinema Showtimes já está configurado: adicione cinemas nas suas opções."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add": "Adicionar cinemas",
+          "manage": "Os meus cinemas",
+          "settings": "Definições"
+        }
+      },
+      "add": {
+        "title": "Procurar cinemas",
+        "menu_options": {
+          "nearby": "Perto de casa",
+          "city": "Localidade ou código postal",
+          "name": "Nome do cinema"
+        }
+      },
+      "nearby": {
+        "title": "Perto de casa",
+        "data": {
+          "radius": "Raio (km)"
+        }
+      },
+      "city": {
+        "title": "Localidade ou código postal",
+        "data": {
+          "query": "Localidade ou código postal"
+        }
+      },
+      "name": {
+        "title": "Nome do cinema",
+        "data": {
+          "query": "Nome do cinema"
+        }
+      },
+      "pick": {
+        "title": "Adicionar cinemas",
+        "data": {
+          "theaters": "Cinemas"
+        }
+      },
+      "manage": {
+        "title": "Os meus cinemas",
+        "data": {
+          "theaters": "Cinemas a manter"
+        }
+      },
+      "settings": {
+        "title": "Definições",
+        "data": {
+          "interval": "Leitura a cada (minutos)",
+          "bobine": "Outras classificações, imagens e trailers"
+        },
+        "data_description": {
+          "bobine": "Lidos em La Bobine, consultada com o centro da localidade do cinema, nunca com a sua casa."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "O serviço não responde. Tente mais tarde.",
+      "large": "Demasiadas localidades: escolha um raio menor ou procure por localidade.",
+      "empty": "Nenhum cinema novo encontrado.",
+      "required": "Escolha pelo menos um cinema."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "movies": {
+        "name": "Filmes de hoje"
+      },
+      "remaining": {
+        "name": "Sessões restantes hoje"
+      },
+      "next_movie": {
+        "name": "Próximo filme"
+      },
+      "next_time": {
+        "name": "Próxima sessão"
+      },
+      "updated": {
+        "name": "Última atualização"
+      }
+    }
+  }
+}

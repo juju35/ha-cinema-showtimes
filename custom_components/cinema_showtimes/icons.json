@@ -1,0 +1,21 @@
+{
+  "entity": {
+    "sensor": {
+      "movies": {
+        "default": "mdi:movie-open"
+      },
+      "remaining": {
+        "default": "mdi:ticket"
+      },
+      "next_movie": {
+        "default": "mdi:movie"
+      },
+      "next_time": {
+        "default": "mdi:clock-outline"
+      },
+      "updated": {
+        "default": "mdi:update"
+      }
+    }
+  }
+}
