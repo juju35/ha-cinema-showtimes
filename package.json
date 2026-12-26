@@ -1,0 +1,12 @@
+{
+  "name": "ha-cinema-showtimes",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/cards.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}
