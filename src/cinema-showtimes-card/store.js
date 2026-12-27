@@ -1,7 +1,10 @@
 // ---------------------------------------------------------------------------
 // The cards on the page, redrawn once their language is in (scripts/i18n-split.mjs), and the listings they share
 // ---------------------------------------------------------------------------
-export const store = { cards: new Set(), feed: { data: null, error: false, tries: 0, listeners: new Set(), stop: null }, favorites: null };
+export const store = { cards: new Set(), feed: { data: null, error: false, tries: 0, listeners: new Set(), stop: null }, favorites: null, broken: new Map() };
+
+// A picture that did not load is not asked again by the cards for an hour: they are built anew at every change of view.
+export const isBroken = (src) => Date.now() - (store.broken.get(src) ?? 0) < 3600000;
 
 // After a refusal (Home Assistant still starting), asked again: soon, then every minute.
 const RETRY = [5000, 10000, 30000, 60000];
@@ -19,8 +22,10 @@ const start = (connection) => {
   let timer;
   const receive = (data) => {
     if (feed.stop !== stop) return;
+    // The same listings come again at every change of view: nothing to draw.
+    const same = !feed.error && JSON.stringify(data) === JSON.stringify(feed.data);
     Object.assign(feed, { data, error: false, tries: 0 });
-    tell();
+    if (!same) tell();
   };
   const again = () => {
     if (feed.stop !== stop) return;

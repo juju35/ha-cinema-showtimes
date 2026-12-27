@@ -6,7 +6,7 @@ import { ICONS } from "./core.js";
 import { esc, fmtLang, plural, safeUrl, svgIcon, t } from "./helpers.js";
 import { sceneStyle, sceneSvg, skySvg } from "./scene.js";
 import { inDialog, morph, watchOutside } from "./shadow-dom-patching.js";
-import { store } from "./store.js";
+import { isBroken, store } from "./store.js";
 import { BANNER_STYLE, CARD_STYLE, COMMON_STYLE, SHEET_STYLE, textWidth } from "./styles.js";
 
 export class IllustratedCard extends HTMLElement {
@@ -23,15 +23,17 @@ export class IllustratedCard extends HTMLElement {
     // What the sheet shows, or null.
     this._detail = null;
     this.shadowRoot.addEventListener("click", (ev) => this._click(ev));
-    // A picture that does not load is replaced by the drawn one.
-    this._broken = new Set();
+    // A picture that does not load is replaced by the drawn one: those of a same moment in a single draw.
     this.shadowRoot.addEventListener(
       "error",
       (ev) => {
         const src = ev.target.localName === "img" && ev.target.getAttribute("src");
-        if (!src || this._broken.has(src)) return;
-        this._broken.add(src);
-        this._redraw();
+        if (!src || isBroken(src)) return;
+        store.broken.set(src, Date.now());
+        this._drawSoon ??= requestAnimationFrame(() => {
+          this._drawSoon = null;
+          this._dataChanged();
+        });
       },
       true,
     );
@@ -94,9 +96,9 @@ export class IllustratedCard extends HTMLElement {
     // The durations follow the clock: checked every minute.
     clearInterval(this._timer);
     this._timer = setInterval(() => this._hass && this._config && (this.hass = this._hass), 60000);
-    if (!this._fitObserver && typeof ResizeObserver === "function") this._fitObserver = new ResizeObserver(() => this._fitPill());
+    if (!this._fitObserver && typeof ResizeObserver === "function") this._fitObserver = new ResizeObserver(() => this._hold(() => this._fitPill()));
     this._fitObserver?.observe(this);
-    document.fonts?.ready?.then(() => this._fitPill());
+    document.fonts?.ready?.then(() => this._hold(() => this._fitPill()));
     this._update();
   }
 
@@ -164,7 +166,10 @@ export class IllustratedCard extends HTMLElement {
     const html = this._render();
     if (html !== this._html) {
       this._html = html;
-      morph(this.shadowRoot, html);
+      this._hold(() => {
+        morph(this.shadowRoot, html);
+        this._fitPill();
+      });
       const sheet = this.shadowRoot.querySelector?.("dialog");
       if (sheet && !sheet.open && this.isConnected) {
         sheet.showModal();
@@ -172,7 +177,14 @@ export class IllustratedCard extends HTMLElement {
         sheet.focus({ preventScroll: true });
       }
     }
-    this._fitPill();
+  }
+
+  // The card keeps its height while it is drawn: the pill leaves its line for a moment to be measured, and a page scrolled
+  // to its end would move up each time.
+  _hold(draw) {
+    if (this.isConnected) this.style.minHeight = `${this.getBoundingClientRect().height}px`;
+    draw();
+    if (this.isConnected) this.style.minHeight = "";
   }
 
   // Drawn again after an action of the user, the states unchanged.
@@ -201,7 +213,7 @@ export class IllustratedCard extends HTMLElement {
   // The address of a picture, nothing when it is not a secure one or did not load.
   _picture(url) {
     const src = safeUrl(url);
-    return this._broken.has(src) ? "" : src;
+    return isBroken(src) ? "" : src;
   }
 
   // The banner's status pill, measured after each render and on a new width (in every language): it sits on the
