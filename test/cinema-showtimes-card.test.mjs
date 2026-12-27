@@ -129,6 +129,7 @@ test("the favourites come first and are kept by Home Assistant; a refusal puts t
   assert.deepEqual(plain(el._cinemas.map((c) => c.code)), ["X0002", "X0001"]);
   click(el, "like", "X0002");
   await tick();
+  await tick();
   el._collect();
   assert.deepEqual(plain(el._cinemas.map((c) => c.code)), ["X0001", "X0002"]);
   assert.deepEqual(plain(calls.at(-1)), { type: "frontend/set_user_data", key: "cinema_showtimes", value: { favorites: [] } });
@@ -136,6 +137,28 @@ test("the favourites come first and are kept by Home Assistant; a refusal puts t
   click(refused, "like", "X0002");
   await tick();
   assert.equal(refused._liked("X0002"), false);
+});
+
+test("the favourites are saved over the list just read, never over one that cannot be", async () => {
+  const hass = mockHass({ favorites: [] });
+  const el = await card(mc.CinemaCard, {}, hass);
+  let saved = { favorites: ["X0009"], other: 1 };
+  let down = false;
+  hass.callWS = async (msg) => {
+    if (down) throw new Error("lost");
+    if (msg.type === "frontend/set_user_data") saved = plain(msg.value);
+    return { value: saved };
+  };
+  click(el, "like", "X0001");
+  click(el, "like", "X0002");
+  await tick();
+  await tick();
+  assert.deepEqual(saved, { favorites: ["X0009", "X0001", "X0002"], other: 1 });
+  down = true;
+  click(el, "like", "X0001");
+  await tick();
+  assert.equal(el._liked("X0001"), true);
+  assert.equal(saved.favorites.length, 3);
 });
 
 test("the sheet of a film: every cinema, the days, one next showing", async () => {
