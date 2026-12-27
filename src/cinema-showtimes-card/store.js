@@ -72,24 +72,31 @@ const readFavorites = async (hass) => {
 // One cinema added or taken out: shown at once, saved over the list read again just before (another device, or the
 // family panel, may have changed it), one change after the other. A list that cannot be read is never written over.
 let saving = Promise.resolve();
+let pending = 0;
+// What Home Assistant holds, as last known: shown again once every change is answered.
+let kept = [];
 export const toggleFavorite = (hass, code) => {
-  const before = [...(store.favorites ?? [])];
-  const on = !before.includes(code);
+  const shown = [...(store.favorites ?? [])];
+  const on = !shown.includes(code);
   const change = (codes) => [...codes.filter((c) => c !== code), ...(on ? [code] : [])];
   const show = (codes) => {
     store.favorites = new Set(codes);
     tell();
   };
-  show(change(before));
+  if (!pending) kept = shown;
+  pending += 1;
+  show(change(shown));
   saving = saving.then(async () => {
     try {
       const { value } = await hass.callWS({ type: "frontend/get_user_data", key: FAVORITES });
       const favorites = change(Array.isArray(value?.favorites) ? value.favorites : []);
       await hass.callWS({ type: "frontend/set_user_data", key: FAVORITES, value: { ...value, favorites } });
-      show(favorites);
+      kept = favorites;
     } catch (_err) {
-      show(before);
+      /* refused: what is kept stays */
     }
+    pending -= 1;
+    if (!pending) show(kept);
   });
   return saving;
 };

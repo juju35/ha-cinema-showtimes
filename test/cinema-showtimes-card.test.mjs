@@ -159,6 +159,11 @@ test("the favourites are saved over the list just read, never over one that cann
   await tick();
   assert.equal(el._liked("X0001"), true);
   assert.equal(saved.favorites.length, 3);
+  // Two at once, both refused: neither stays
+  click(el, "like", "new1");
+  click(el, "like", "new2");
+  await tick();
+  assert.deepEqual([...mc.store.favorites], saved.favorites);
 });
 
 test("the sheet of a film: every cinema, the days, one next showing", async () => {
