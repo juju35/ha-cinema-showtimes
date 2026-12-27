@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 - 2026-12-27
+
+### Fixes
+
+- The favourite cinemas are no longer lost when their list could not be read, or was changed on another device meanwhile
+
 ## 0.1.1 - 2026-12-27
 
 ### Fixes
