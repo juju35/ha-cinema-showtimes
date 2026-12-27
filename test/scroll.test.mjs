@@ -67,7 +67,7 @@ for (const type of ["cinema-showtimes-card", "cinema-showtimes-mini-card"])
       await frame();
       const still = changes;
       // Another title in the place of the first film's: drawn, in the same card
-      const data = window.mockData();
+      const data = structuredClone(window.mockData());
       const day = data.cinemas[0].days["2026-12-26"];
       day[0] = { ...day[0], title: "The Day of Tides" };
       hass.connection.receive(data);
@@ -106,7 +106,7 @@ test("a sheet open stays open, where it was scrolled, when the card is drawn aga
     });
   await page.evaluate(() => {
     document.querySelector("cinema-showtimes-card").shadowRoot.querySelector("dialog").scrollTop = 200;
-    const data = window.mockData();
+    const data = structuredClone(window.mockData());
     data.cinemas[0].days["2026-12-26"][0].shows.pop();
     window.hass.connection.receive(data);
   });
@@ -147,5 +147,76 @@ test("a poster that does not load is replaced, the card keeps its height", async
     return [el.offsetHeight, el.shadowRoot.querySelectorAll("img").length];
   });
   assert.deepEqual(after, [before, 0]);
+  await page.close();
+});
+
+// What the pill needs to be measured must not show: a title as long as the row puts the pill on its own line, in the flow.
+for (const type of ["cinema-showtimes-card", "cinema-showtimes-mini-card"])
+  test(`${type}: with the classic header, the page stays where it was as the minutes go by`, async (t) => {
+    if (skip) return t.skip(skip);
+    const page = await browser.newPage({ viewport: { width: 480, height: 500 } });
+    await servePictures(page);
+    await page.clock.setFixedTime(new Date(NOW));
+    await page.setContent("<!doctype html><body style='margin:0;font-family:Arial'><div style='height:900px'></div><div id='root'></div></body>");
+    for (const content of [HA_CARD, mock, source]) await page.addScriptTag({ content });
+    await page.evaluate(async (type) => {
+      document.scrollingElement.style.overflowAnchor = "none";
+      window.el = document.createElement(type);
+      window.el.setConfig({ type: `custom:${type}`, illustration: false, title: "The longest name a cinema has ever had in this town" });
+      window.hass = window.mockHass();
+      window.el.hass = window.hass;
+      document.getElementById("root").append(window.el);
+      await new Promise((r) => setTimeout(r, 100));
+      window.scrollTo(0, 1e6);
+      await new Promise((r) => setTimeout(r, 50));
+      window.before = [window.scrollY, window.el.offsetHeight];
+    }, type);
+    for (let i = 1; i <= 3; i++) {
+      await page.clock.setFixedTime(new Date(NOW + i * 60000));
+      await page.evaluate(() => {
+        window.el.hass = { ...window.hass };
+      });
+    }
+    const r = await page.evaluate(() => ({
+      below: !!window.el.shadowRoot.querySelector(".titles.below"),
+      text: window.el.shadowRoot.querySelector(".bst").textContent,
+      same: [window.scrollY, window.el.offsetHeight].join() === window.before.join(),
+      left: window.el.style.minHeight,
+    }));
+    assert.deepEqual(r, { below: true, text: "In 15 min", same: true, left: "" });
+    await page.close();
+  });
+
+test("nothing is rendered for nothing: the same listings again, several posters that fail at once", async (t) => {
+  if (skip) return t.skip(skip);
+  const page = await browser.newPage({ viewport: { width: 480, height: 900 } });
+  await servePictures(page);
+  await page.clock.setFixedTime(new Date(NOW));
+  await page.setContent("<!doctype html><body style='margin:0;font-family:Arial'><div id='root'></div></body>");
+  for (const content of [HA_CARD, mock, source]) await page.addScriptTag({ content });
+  const r = await page.evaluate(async () => {
+    const frame = async (n = 3) => {
+      while (n--) await new Promise(requestAnimationFrame);
+    };
+    const el = document.createElement("cinema-showtimes-card");
+    el.setConfig({ type: "custom:cinema-showtimes-card" });
+    const hass = window.mockHass();
+    el.hass = hass;
+    document.getElementById("root").append(el);
+    await frame();
+    let renders = 0;
+    const render = el._render.bind(el);
+    el._render = () => {
+      renders++;
+      return render();
+    };
+    for (let i = 0; i < 20; i++) hass.connection.receive(window.mockData());
+    await frame();
+    const again = renders;
+    for (const img of el.shadowRoot.querySelectorAll("img")) img.dispatchEvent(new Event("error"));
+    await frame();
+    return { again, failed: renders - again, blank: el.shadowRoot.querySelectorAll(".poster.blank").length };
+  });
+  assert.deepEqual(r, { again: 0, failed: 1, blank: 5 });
   await page.close();
 });

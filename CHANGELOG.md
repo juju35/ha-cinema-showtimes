@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.1 - 2026-12-27
+
+### Fixes
+
+- With the classic header (`illustration: false`), the page no longer moves up every minute when it is scrolled to its end
+
+### Performance
+
+- The cards are no longer drawn again when the listings received have not changed
+- Several posters that do not load are replaced in a single draw, and are not asked again for an hour
+
 ## 0.1.0 - 2026-12-27
 
 ### Features
