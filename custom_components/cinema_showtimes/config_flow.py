@@ -49,7 +49,7 @@ class Search:
         schema = (
             {vol.Required("radius", default=10): vol.In([5, 10, 20, 30])}
             if mode == "nearby"
-            else {vol.Required("query"): vol.All(str, str.strip, vol.Length(min=2, max=100))}
+            else {vol.Required("query"): vol.All(str, vol.Length(min=2, max=100))}
         )
         if user_input:
             client = Client(async_get_clientsession(self.hass))
