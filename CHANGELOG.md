@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Performance
+- The card shows faster the first time after an update, away from home above all: Home Assistant now sends the files of the integration compressed, 30 KB instead of 90 KB
+
 ## 0.1.3 - 2026-12-29
 
 ### Fixes
