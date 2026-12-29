@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 - 2026-12-29
+
+### Fixes
+
+- The searches by town and by name open again, at the installation and in the options
+
 ## 0.1.2 - 2026-12-27
 
 ### Fixes
