@@ -5,11 +5,10 @@ from __future__ import annotations
 from unittest.mock import patch
 
 import pytest
-import voluptuous_serialize
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
-from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.data_entry_flow import FlowManagerIndexView
 
 from custom_components.cinema_showtimes.api import Client
 from custom_components.cinema_showtimes.const import DOMAIN
@@ -30,7 +29,7 @@ async def test_the_search_forms_can_be_shown(hass: HomeAssistant, listings, mode
     """Home Assistant turns the schema into JSON to show the form, which a plain function in it prevents."""
     form = await hass.config_entries.flow.async_configure(await start(hass, mode))
     assert form["step_id"] == mode
-    assert voluptuous_serialize.convert(form["data_schema"], custom_serializer=cv.custom_serializer)
+    assert FlowManagerIndexView(hass.config_entries.flow)._prepare_result_json(form)["data_schema"]
 
 
 async def test_install(hass: HomeAssistant, listings) -> None:
