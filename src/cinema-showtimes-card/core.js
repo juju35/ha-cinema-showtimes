@@ -6,7 +6,7 @@
  * cinema whose sign tells the next showing. A film opens on the whole screen.
  */
 
-export const CINEMA_CARD_VERSION = '0.1.4';
+export const CINEMA_CARD_VERSION = '0.1.3';
 
 // mdi icon paths: the cards draw their icons themselves.
 export const ICONS = {

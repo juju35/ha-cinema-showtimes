@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.4 - 2027-01-01
+## Unreleased
 
 ### Fixes
 - **Integration icon**: a clapperboard with a clock badge, in the common style of the integrations.
