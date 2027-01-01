@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.4 - 2027-01-01
+
+### Fixes
+- **Integration icon**: a clapperboard with a clock badge, in the common style of the integrations.
 
 ### Performance
 - The JavaScript files of the release are minified: they are about a quarter smaller, so dashboards download and read them faster. Nothing else changes.

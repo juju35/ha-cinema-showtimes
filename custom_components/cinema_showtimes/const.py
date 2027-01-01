@@ -7,7 +7,7 @@ from typing import Final
 from zoneinfo import ZoneInfo
 
 DOMAIN: Final = "cinema_showtimes"
-VERSION: Final = "0.1.3"
+VERSION: Final = "0.1.4"
 
 # The cinemas are French: what is listed is in their time, whatever the one of Home Assistant.
 ZONE: Final = ZoneInfo("Europe/Paris")
