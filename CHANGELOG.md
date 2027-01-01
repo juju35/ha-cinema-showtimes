@@ -7,6 +7,7 @@
 
 ### Fixes
 - **Integration icon**: a clapperboard with a clock badge, in the common style of the integrations.
+- **Posters**: one could show only its top half, now and then. The cards now load a small version of them, about eight times lighter, instead of the original.
 
 ### Performance
 - The JavaScript files of the release are minified: they are about a quarter smaller, so dashboards download and read them faster. Nothing else changes.
