@@ -164,14 +164,6 @@ automation:
           message: "{{ states('sensor.rialto_next_movie') }} starts in half an hour"
 ```
 
-### How it works
-
-- **When a film ends** is its start and its length: trailers and advertising come on top.
-- **The distance** of a cinema is measured to the centre of its town.
-- **VF** is the French version, **VOST** the original one with subtitles, **VO** the original one without.
-- The times are always those of the cinemas, wherever Home Assistant is.
-- When a cinema does not answer, it is asked again after 10 minutes, then less and less often.
-
 ### Privacy
 
 - The cinemas around your home are looked for by postcode: the towns are compared with your position **inside Home Assistant**. `geo.api.gouv.fr` gives the towns, AlloCiné gets postcodes.
@@ -228,7 +220,70 @@ Unfolded with its detail button (top right; click it again or anywhere outside t
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-cinema-showtimes/main/screenshots/mini-card-zoom.png" alt="mini card unfolded" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-cinema-showtimes/main/screenshots/mini-card-zoom-dark.png" alt="mini card unfolded, dark theme" width="380"> |
 
+## How it works
+
+- **When a film ends** is its start and its length: trailers and advertising come on top.
+- **The distance** of a cinema is measured to the centre of its town.
+- **VF** is the French version, **VOST** the original one with subtitles, **VO** the original one without.
+- The times are always those of the cinemas, wherever Home Assistant is.
+- When a cinema does not answer, it is asked again after 10 minutes, then less and less often.
+
+To debug:
+
+```yaml
+logger:
+  default: warning
+  logs:
+    custom_components.cinema_showtimes: debug
+```
+
+## Development
+
+The cards' source is split into ES modules under `src/cinema-showtimes-card/` (entry `src/cinema-showtimes-card/index.js`). `npm run build` assembles them into `custom_components/cinema_showtimes/frontend/cinema-showtimes-card.js`, which is not committed: build it before the tests, the screenshots and the release (modules share one scope once assembled, so top-level names stay unique; a new module must be listed in `index.js`).
+
+```bash
+npm ci && npm run build
+pip install -r requirements_test.txt && pytest
+node --test test/*.test.mjs
+npm run screenshots   # the stills and the GIFs, light and dark (needs ffmpeg), into screenshots/
+```
+
+Python tests live in `tests/` (pytest); the cards' JavaScript tests live in `test/`. The screenshots are rendered by the **Screenshots** workflow on each pull request and committed to its branch by the screenshots bot.
+
+### Releasing
+
+1. Bump the version in `custom_components/cinema_showtimes/manifest.json`, `VERSION` in `custom_components/cinema_showtimes/const.py` and `CINEMA_CARD_VERSION` in `src/cinema-showtimes-card/core.js`
+2. Add a `## <version> - <date>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-cinema-showtimes/blob/main/CHANGELOG.md)
+3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`)
+
 ## Translations
+
+The integration and its cards follow the language of Home Assistant. Currently supported:
+
+| Language | Code |
+|---|---|
+| Français | `fr` |
+| English | `en` |
+| Deutsch | `de` |
+| Español | `es` |
+| Српски (Serbian, Cyrillic) | `sr` |
+| Srpski (Serbian, Latin) | `sr-Latn` |
+| Italiano | `it` |
+| Nederlands | `nl` |
+| Português (Portugal) | `pt` |
+| Polski | `pl` |
+| Română | `ro` |
+| Dansk | `da` |
+| Svenska | `sv` |
+| Български | `bg` |
+| Русский | `ru` |
+| Українська | `uk` |
+| Magyar | `hu` |
+| Slovenčina | `sk` |
+| Čeština | `cs` |
+| Slovenščina | `sl` |
+| Latviešu | `lv` |
+| Ελληνικά | `el` |
 
 Brazilian Portuguese (`pt-BR`): the integration has its own texts; the cards use the European Portuguese ones.
 
