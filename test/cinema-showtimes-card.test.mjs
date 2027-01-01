@@ -218,6 +218,21 @@ test("texts are escaped and only secure addresses are used", async () => {
   assert.match(html, /salle_gen_csalle=X0001/);
 });
 
+test("the posters are asked in a small size, the original only when that one does not load", async () => {
+  const el = await card(mc.CinemaCard);
+  const film = mc.store.feed.data.cinemas[0].days["2026-12-26"][0];
+  const [small, original] = ["r_310_x/", ""].map((size) => `https://fr.web.img4.acsta.net/${size}img/22/8f/a.jpg`);
+  film.poster = original;
+  click(el, "film", "1");
+  const posters = () => [...el._render().matchAll(/<img class="(?:poster|hposter)" src="([^"]+a\.jpg)"/g)].map((m) => m[1]);
+  assert.deepEqual(posters(), [small, small]);
+  mc.store.broken.set(small, Date.now());
+  assert.deepEqual(posters(), [original, original]);
+  mc.store.broken.clear();
+  film.poster = small;
+  assert.deepEqual(posters(), [small, small]);
+});
+
 test("no answer, nothing on, nothing received yet, no integration", async () => {
   const state = (s) => card(mc.CinemaCard, {}, mockHass({ state: s })).then(said);
   has(await state("off"), ["Offline", "This cinema does not answer."]);

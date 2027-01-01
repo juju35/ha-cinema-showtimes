@@ -12,7 +12,7 @@ const picture = (url, cls) => `<img class="${cls}" src="${esc(url)}" alt="" load
 
 const hero = (card, film) => {
   const back = card._picture(film.still_path) || card._picture(film.poster);
-  const poster = card._picture(film.poster);
+  const poster = card._posterUrl(film);
   const close = esc(card._t("close"));
   const released = film.release_date ? card._date(Date.parse(`${film.release_date}T12:00:00Z`), { day: "numeric", month: "short", year: "numeric" }) : "";
   const facts = [film.countries, released, lengthOf(film.runtime)].filter(Boolean).join(" · ");

@@ -3,7 +3,7 @@
 // card and the full-screen sheet. The card itself (what it reads, what it says) is in full-card.js.
 // ---------------------------------------------------------------------------
 import { ICONS } from "./core.js";
-import { esc, fmtLang, plural, safeUrl, svgIcon, t } from "./helpers.js";
+import { esc, fmtLang, plural, safeUrl, smallPoster, svgIcon, t } from "./helpers.js";
 import { sceneStyle, sceneSvg, skySvg } from "./scene.js";
 import { inDialog, morph, watchOutside } from "./shadow-dom-patching.js";
 import { isBroken, store } from "./store.js";
@@ -214,6 +214,11 @@ export class IllustratedCard extends HTMLElement {
   _picture(url) {
     const src = safeUrl(url);
     return isBroken(src) ? "" : src;
+  }
+
+  // The poster of a film, in its small size; the original when that one did not load.
+  _posterUrl(film) {
+    return this._picture(smallPoster(film.poster)) || this._picture(film.poster);
   }
 
   // The banner's status pill, measured after each render and on a new width (in every language): it sits on the

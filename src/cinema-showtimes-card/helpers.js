@@ -45,3 +45,5 @@ export const plural = (hass, config, key, n, shown = n, vars = {}) => {
 export const svgIcon = (path, cls = "") => `<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 // An address the cards may open or load: secure, or nothing.
 export const safeUrl = (v) => (/^https:\/\//i.test(String(v ?? "")) ? String(v) : "");
+// A poster of AlloCiné, 310 px wide: the original weighs about eight times as much, and stays half drawn while it arrives.
+export const smallPoster = (v) => String(v ?? "").replace(/^(https:\/\/[\w.-]+\.acsta\.net\/)(?=(?:img|pictures|medias)\/)/i, "$1r_310_x/");

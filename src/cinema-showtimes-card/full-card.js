@@ -165,7 +165,7 @@ export class CinemaCard extends IllustratedCard {
   }
 
   _poster(film, cls) {
-    const url = this._picture(film.poster);
+    const url = this._posterUrl(film);
     return url ? `<img class="${cls}" src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="${cls} blank">${svgIcon(ICONS.badge)}</span>`;
   }
 
