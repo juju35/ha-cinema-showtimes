@@ -5,7 +5,7 @@ import { DEFAULT_LIMIT } from "./full-card.js";
 import { lang, t } from "./helpers.js";
 
 // Options on by default (left out of the YAML while on).
-export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "posters", "ratings", "hide_past", "illustration", "zoom"];
+export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "posters", "ratings", "hide_past", "illustration", "animations", "zoom"];
 export const DEFAULTS = { illustration_theme: "auto", limit: DEFAULT_LIMIT };
 // The options whose name is said with a text of the card.
 const LABELS = { title: "ed_title" };
